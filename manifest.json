@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "omaconnect",
-  "name": "OmaConnect",
-  "version": "1.5.0",
-  "author": "Jitendra Dara (jitendradara12)",
-  "description": "Seamless KDE Connect integration for Omarchy: Tailscale discovery, pairing, SMS, battery stats, clipboard sync, file sharing, remote commands, and media controls.",
+  "id": "vadose.phone",
+  "name": "Phone",
+  "version": "0.1.0",
+  "author": "Jitendra Dara (OmaConnect), adapted for vadose",
+  "description": "Your phone over KDE Connect: battery, ring, files, clipboard, messages and media.",
   "license": "MIT",
   "homepage": "https://github.com/jitendradara12/omaconnect",
   "repository": "https://github.com/jitendradara12/omaconnect",
@@ -17,27 +17,87 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "OmaConnect",
-    "description": "KDE Connect devices, Tailscale discovery, pairing, battery, media controls, and remote actions",
+    "displayName": "Phone",
+    "description": "Phone battery and a panel to ring it, send files and share the clipboard.",
     "category": "Productivity",
     "allowMultiple": false,
     "defaultSection": "right"
   },
   "settings": {
-    "showBatteryStats": { "type": "boolean", "default": true, "description": "Display battery percentage and charging state" },
-    "showBarBattery": { "type": "boolean", "default": false, "description": "Display battery percentage next to the icon in the bar" },
-    "showNetworkStats": { "type": "boolean", "default": true, "description": "Display cellular network type and signal strength" },
-    "showTailscale": { "type": "boolean", "default": true, "description": "Display optional Tailscale and custom address discovery" },
-    "showDeviceTypeIcons": { "type": "boolean", "default": true, "description": "Show device type icons" },
-    "showMediaPlayer": { "type": "boolean", "default": true, "description": "Display media player controls for paired devices" },
-    "showRemoteCommands": { "type": "boolean", "default": true, "description": "Display remote commands section" },
-    "showTroubleshooting": { "type": "boolean", "default": true, "description": "Display setup and firewall helpers when devices are offline" },
-    "showActionRing": { "type": "boolean", "default": true, "description": "Include Ring device action" },
-    "showActionClipboard": { "type": "boolean", "default": true, "description": "Include Clipboard sync action" },
-    "showActionFile": { "type": "boolean", "default": true, "description": "Include File transfer action" },
-    "showActionSms": { "type": "boolean", "default": true, "description": "Include SMS conversation action" },
-    "showActionPing": { "type": "boolean", "default": false, "description": "Include Ping action" },
-    "showActionText": { "type": "boolean", "default": true, "description": "Include Text and link sharing action" },
-    "defaultPingMessage": { "type": "string", "default": "", "description": "Default draft message for ping" }
+    "showBatteryStats": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display battery percentage and charging state"
+    },
+    "showBarBattery": {
+      "type": "boolean",
+      "default": false,
+      "description": "Display battery percentage next to the icon in the bar"
+    },
+    "showNetworkStats": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display cellular network type and signal strength"
+    },
+    "showTailscale": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display optional Tailscale and custom address discovery"
+    },
+    "showDeviceTypeIcons": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show device type icons"
+    },
+    "showMediaPlayer": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display media player controls for paired devices"
+    },
+    "showRemoteCommands": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display remote commands section"
+    },
+    "showTroubleshooting": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display setup and firewall helpers when devices are offline"
+    },
+    "showActionRing": {
+      "type": "boolean",
+      "default": true,
+      "description": "Include Ring device action"
+    },
+    "showActionClipboard": {
+      "type": "boolean",
+      "default": true,
+      "description": "Include Clipboard sync action"
+    },
+    "showActionFile": {
+      "type": "boolean",
+      "default": true,
+      "description": "Include File transfer action"
+    },
+    "showActionSms": {
+      "type": "boolean",
+      "default": true,
+      "description": "Include SMS conversation action"
+    },
+    "showActionPing": {
+      "type": "boolean",
+      "default": false,
+      "description": "Include Ping action"
+    },
+    "showActionText": {
+      "type": "boolean",
+      "default": true,
+      "description": "Include Text and link sharing action"
+    },
+    "defaultPingMessage": {
+      "type": "string",
+      "default": "",
+      "description": "Default draft message for ping"
+    }
   }
 }

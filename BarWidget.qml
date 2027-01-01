@@ -10,7 +10,7 @@ import "bridge" as OmaconnectBridge
 
 BarWidget {
     id: root
-    moduleName: "omaconnect"
+    moduleName: "vadose.phone"
 
     // Primary path: the bar host's scoped facade (service-capable under the
     // first-party bar). Fallback: the engine-wide bridge singleton -- under
@@ -20,7 +20,7 @@ BarWidget {
     // torn down). See bridge/Bridge.qml.
     readonly property var service: {
         var viaHost = bar && bar.shell && typeof bar.shell.serviceFor === "function"
-            ? bar.shell.serviceFor("omaconnect") : null
+            ? bar.shell.serviceFor("vadose.phone") : null
         return viaHost || OmaconnectBridge.Bridge.service
     }
     readonly property var device: service ? service.selectedDevice : null
@@ -140,17 +140,6 @@ BarWidget {
                 + ("labelExtent" in buttonItem ? buttonItem.labelExtent / 2 : 0)
             anchors.verticalCenterOffset: Math.round(Style.bar.iconSize * 0.3)
         }
-    }
-
-    IpcHandler {
-        target: "omaconnect"
-
-        function open(): void { root.open() }
-        function close(): void { root.close() }
-        function show(): void { root.open() }
-        function hide(): void { root.close() }
-        function toggle(): void { root.togglePanel() }
-        function refresh(): void { if (root.service) root.service.refresh(true) }
     }
 
     Loader {

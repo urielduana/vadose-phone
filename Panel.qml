@@ -10,8 +10,7 @@ import "bridge" as OmaconnectBridge
 
 Panel {
     id: root
-    moduleName: "omaconnect"
-    ipcTarget: "omaconnect"
+    moduleName: "vadose.phone"
     manageIpc: false
 
     property var anchorItem: hostWidget && hostWidget.button ? hostWidget.button : null
@@ -22,7 +21,7 @@ Panel {
     // hostWidget.service already carries the bridge fallback (see
     // BarWidget.qml); the bridge here covers standalone instantiation with
     // no host widget. See bridge/Bridge.qml.
-    readonly property var service: hostWidget && hostWidget.service ? hostWidget.service : (bar && bar.shell && typeof bar.shell.serviceFor === "function" ? (bar.shell.serviceFor("omaconnect") || OmaconnectBridge.Bridge.service) : OmaconnectBridge.Bridge.service)
+    readonly property var service: hostWidget && hostWidget.service ? hostWidget.service : (bar && bar.shell && typeof bar.shell.serviceFor === "function" ? (bar.shell.serviceFor("vadose.phone") || OmaconnectBridge.Bridge.service) : OmaconnectBridge.Bridge.service)
     readonly property var device: service ? service.selectedDevice : null
     readonly property string deviceName: device && typeof device.name === "string" ? device.name : "KDE Connect"
     readonly property var incomingRequest: service ? service.incomingPairRequest : null
@@ -556,17 +555,17 @@ Panel {
             if (dev && service) {
                 selectDevice(dev.id)
                 var pending = (service.pendingPairing && service.pendingPairing[dev.id]) ? service.pendingPairing[dev.id] : ""
-                if (root.unpairConfirmingId === dev.id || pending === "unpair_confirm") {
-                    root.confirmUnpair(dev.id)
-                } else if (!dev.paired) {
+                // Unpairing takes the mouse: keys meant for another window must never do it.
+                if (!dev.paired) {
                     if (pending === "requesting") {
                         service.setPendingPairing(dev.id, "")
                         if (typeof service.clearActionState === "function") service.clearActionState()
                     } else {
                         service.pairDevice(dev.id)
                     }
-                } else {
-                    if (pending !== "removing") root.requestUnpairConfirm(dev.id)
+                } else if (availableActions.length > 0) {
+                    actionSelectedIndex = 0
+                    focusSection = "actions"
                 }
             }
         } else if (focusSection === "refresh") {
@@ -691,17 +690,6 @@ Panel {
                         var pendP = (root.service.pendingPairing && root.service.pendingPairing[devP.id]) ? root.service.pendingPairing[devP.id] : ""
                         if (pendP !== "requesting") root.service.pairDevice(devP.id)
                     }
-                } else if (key === "u" && root.focusSection === "devices") {
-                    var listU = root.service ? root.service.devices : []
-                    var devU = listU[root.selectedIndex]
-                    if (devU && devU.paired && root.service) {
-                        var pendU = (root.service.pendingPairing && root.service.pendingPairing[devU.id]) ? root.service.pendingPairing[devU.id] : ""
-                        if (pendU !== "removing") root.requestUnpairConfirm(devU.id)
-                    }
-                } else if (key === "y" && root.unpairConfirmingId) {
-                    var listY = root.service ? root.service.devices : []
-                    var devY = listY[root.selectedIndex]
-                    if (devY && devY.id === root.unpairConfirmingId) root.confirmUnpair(root.unpairConfirmingId)
                 } else if (key === "c" || key === "escape") {
                     var targetIdC = root.unpairConfirmingId || (root.service ? root.service.selectedDeviceId : "")
                     if (root.unpairConfirmingId || (root.service && targetIdC && root.service.pendingPairing && root.service.pendingPairing[targetIdC] === "unpair_confirm")) {

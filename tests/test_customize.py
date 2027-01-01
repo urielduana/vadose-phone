@@ -48,7 +48,7 @@ class CustomizePageTest(unittest.TestCase):
     def test_keys_do_not_reach_the_hidden_device_rows(self):
         handler = self.panel[self.panel.index("onTextKey:"):]
         guard = handler.index("if (root.customizing) {")
-        self.assertLess(guard, handler.index('key === "u"'))
+        self.assertLess(guard, handler.index('key === "p"'))
         self.assertLess(guard, handler.index('key === "p"'))
         self.assertIn("return", handler[guard:handler.index('if (key === "o")')])
         for name in ("moveDown", "moveUp", "moveLeft", "moveRight", "activate"):

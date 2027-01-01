@@ -303,6 +303,7 @@ Column {
         currentIndex: panel.cursorActive ? panel.selectedIndex : -1
 
         delegate: CursorSurface {
+            id: deviceRow
             required property var modelData
             required property int index
             readonly property string devicePendingState: (root.service && root.service.pendingPairing && modelData && root.service.pendingPairing[modelData.id]) ? root.service.pendingPairing[modelData.id] : ""
@@ -368,7 +369,7 @@ Column {
                             color: root.foreground
                             font.family: root.fontFamily
                             font.pixelSize: Style.font.body
-                            font.bold: isCurrent
+                            font.bold: deviceRow.isCurrent
                             elide: Text.ElideRight
                             width: parent.width
                         }
